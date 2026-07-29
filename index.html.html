@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS Student Discovery & Growth Profile</title>
+<style>
+  :root{
+    --paper: #FBF7EF;
+    --paper-line: #E4DCC8;
+    --ink: #2B2A28;
+    --ink-soft: #6B6558;
+    --leaf: #3E6B4F;
+    --leaf-deep: #274737;
+    --clay: #B5622F;
+    --gold: #C9962C;
+    --card: #FFFFFF;
+    --danger: #A6402F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size: 100% 2.1em;
+    color: var(--ink);
+    font-family: 'Noto Sans Malayalam', 'Segoe UI', system-ui, sans-serif;
+    line-height:1.5;
+    padding-bottom: 60px;
+  }
+  .wrap{max-width: 760px; margin: 0 auto; padding: 0 20px;}
+  header.hero{
+    padding: 48px 0 28px;
+    text-align:center;
+    border-bottom: 3px double var(--leaf-deep);
+    margin-bottom: 28px;
+  }
+  .eyebrow{
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2rem;
+    margin: 0 0 6px;
+    color: var(--leaf-deep);
+    font-weight: 700;
+  }
+  h1 .mal{
+    display:block;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .tagline{color: var(--ink-soft); font-size:0.95rem; max-width: 520px; margin: 10px auto 0;}
+  .topbar{
+    display:flex; justify-content:flex-end; gap:10px; max-width:760px; margin: 16px auto 0; padding: 0 20px;
+  }
+  .ghost-btn{
+    background:none; border:1px solid var(--ink-soft); color: var(--ink-soft);
+    padding: 6px 14px; border-radius: 20px; font-size:0.8rem; cursor:pointer;
+  }
+  .ghost-btn:hover{border-color:var(--leaf); color:var(--leaf);}
+
+  section.chapter{
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    padding: 26px 26px 8px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(43,42,40,0.04);
+  }
+  .chapter-head{
+    display:flex; align-items:baseline; gap:12px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--paper-line); padding-bottom: 12px;
+  }
+  .chapter-letter{
+    font-family: Georgia, serif; font-size: 1.6rem; color: var(--gold); font-weight:700;
+  }
+  .chapter-titles h2{
+    margin:0; font-size:1.15rem; color: var(--leaf-deep); font-family: Georgia, serif;
+  }
+  .chapter-titles .mal{ font-size:0.9rem; color: var(--ink-soft); font-weight:400;}
+
+  .field{margin-bottom: 18px;}
+  .field label{
+    display:block; font-weight:600; font-size:0.92rem; margin-bottom:2px; color: var(--ink);
+  }
+  .field .mal-label{
+    display:block; font-weight:400; font-size:0.85rem; color: var(--ink-soft); margin-bottom:7px;
+  }
+  input[type=text], input[type=number], input[type=date], textarea, select{
+    width:100%; padding:9px 11px; border:1px solid var(--paper-line); border-radius:6px;
+    background: var(--paper); font-size:0.95rem; color:var(--ink); font-family:inherit;
+  }
+  textarea{resize:vertical; min-height:52px;}
+  input:focus, textarea:focus, select:focus{
+    outline:2px solid var(--leaf); outline-offset:1px; background:#fff;
+  }
+  .radio-row{display:flex; gap:18px; margin-top:2px;}
+  .radio-row label{display:flex; align-items:center; gap:6px; font-weight:400; font-size:0.9rem;}
+  .check-grid{display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:2px;}
+  .check-grid label{display:flex; align-items:center; gap:6px; font-weight:400; font-size:0.9rem;}
+
+  .submit-row{padding: 22px 0 10px; text-align:center;}
+  .submit-btn{
+    background: var(--leaf); color:#fff; border:none; padding: 14px 38px;
+    border-radius: 30px; font-size:1.05rem; font-weight:700; cursor:pointer;
+    box-shadow: 0 3px 0 var(--leaf-deep);
+  }
+  .submit-btn:active{transform: translateY(2px); box-shadow: 0 1px 0 var(--leaf-deep);}
+  .submit-btn:disabled{opacity:0.6; cursor:not-allowed;}
+  .note{font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:10px;}
+
+  .thankyou{
+    text-align:center; padding: 60px 20px; max-width:600px; margin:40px auto;
+    background:var(--card); border-radius:12px; border:1px solid var(--paper-line);
+  }
+  .thankyou h2{color:var(--leaf-deep); font-family:Georgia,serif;}
+  .thankyou button{margin-top: 18px;}
+
+  .hidden{display:none !important;}
+
+  /* Admin */
+  .admin-gate{max-width:400px; margin: 80px auto; text-align:center; background:var(--card); padding:36px; border-radius:12px; border:1px solid var(--paper-line);}
+  .admin-gate input{margin: 14px 0; text-align:center; letter-spacing:0.3em; font-size:1.2rem;}
+  .err{color:var(--danger); font-size:0.85rem; min-height:1.2em;}
+  .admin-wrap{max-width:1000px; margin:0 auto; padding:24px 20px;}
+  .admin-header{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;}
+  .stat-pill{background:var(--leaf); color:#fff; padding:6px 16px; border-radius:20px; font-size:0.85rem; font-weight:600;}
+  table.resp-table{border-collapse:collapse; width:100%; background:#fff; font-size:0.82rem;}
+  table.resp-table th, table.resp-table td{border:1px solid var(--paper-line); padding:7px 9px; text-align:left; vertical-align:top; max-width:220px;}
+  table.resp-table th{background: var(--paper); position:sticky; top:0;}
+  .table-scroll{overflow:auto; max-height:70vh; border:1px solid var(--paper-line); border-radius:8px;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .primary-btn{background:var(--leaf); color:#fff; border:none; padding:9px 18px; border-radius:8px; cursor:pointer; font-weight:600;}
+  .secondary-btn{background:#fff; border:1px solid var(--ink-soft); color:var(--ink-soft); padding:9px 18px; border-radius:8px; cursor:pointer;}
+  .loading{text-align:center; padding:60px; color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="ghost-btn" id="toAdminBtn">Teacher view / അധ്യാപക കാഴ്ച</button>
+</div>
+
+<div id="formView" class="wrap"></div>
+<div id="adminView" class="wrap hidden"></div>
+
+<script>
+const SECTIONS = [
+  { letter:"A", title:"Personal Details", mal:"വ്യക്തിഗത വിവരങ്ങൾ", fields:[
+    {id:"fullName", label:"Full Name", mal:"മുഴുവൻ പേര്", type:"text", required:true},
+    {id:"schoolName", label:"School Name", mal:"സ്കൂളിന്റെ പേര്", type:"text", required:true},
+    {id:"classDivision", label:"Class & Division", mal:"ക്ലാസും ഡിവിഷനും", type:"text", required:true},
+    {id:"dob", label:"Date of Birth", mal:"ജനനത്തീയതി", type:"date"},
+    {id:"residence", label:"Place of Residence", mal:"താമസസ്ഥലം", type:"text"},
+    {id:"parentName", label:"Parent/Guardian Name", mal:"മാതാപിതാവിന്റെയോ രക്ഷിതാവിന്റെയോ പേര്", type:"text"},
+    {id:"parentOccupation", label:"Parent's Occupation", mal:"മാതാപിതാക്കളുടെ തൊഴിൽ", type:"text"},
+    {id:"familyMembers", label:"Number of Family Members", mal:"കുടുംബാംഗങ്ങളുടെ എണ്ണം", type:"number"},
+    {id:"favSubject", label:"Favourite Subject", mal:"ഏറ്റവും ഇഷ്ടപ്പെട്ട വിഷയം", type:"text"},
+    {id:"favTeacherWhy", label:"Favourite Teacher & Why?", mal:"ഏറ്റവും ഇഷ്ടപ്പെട്ട അധ്യാപകൻ/അധ്യാപിക ആരാണ്? എന്തുകൊണ്ട്?", type:"textarea"},
+    {id:"languages", label:"Languages You Can Read/Speak", mal:"നിങ്ങൾക്ക് വായിക്കാനും സംസാരിക്കാനും അറിയുന്ന ഭാഷകൾ", type:"text"}
+  ]},
+  { letter:"B", title:"About My Family", mal:"എന്റെ കുടുംബം", fields:[
+    {id:"inspireWho", label:"Who inspires you the most in your family? Why?", mal:"നിങ്ങളുടെ കുടുംബത്തിൽ നിങ്ങളെ ഏറ്റവും കൂടുതൽ പ്രചോദിപ്പിക്കുന്നത് ആരാണ്? എന്തുകൊണ്ട്?", type:"textarea"},
+    {id:"parentSupport", label:"How do your parents support your education?", mal:"നിങ്ങളുടെ പഠനത്തിന് മാതാപിതാക്കൾ എങ്ങനെ സഹായിക്കുന്നു?", type:"textarea"},
+    {id:"homeResponsibilities", label:"What responsibilities do you have at home?", mal:"വീട്ടിൽ നിങ്ങൾക്ക് എന്തൊക്കെ ഉത്തരവാദിത്തങ്ങളുണ്ട്?", type:"textarea"},
+    {id:"quietPlace", label:"Do you have a quiet place to study?", mal:"പഠിക്കാൻ വീട്ടിൽ ശാന്തമായ ഒരു സ്ഥലം ഉണ്ടോ?", type:"radio", options:["Yes","No"]},
+    {id:"studyHours", label:"How many hours do you study daily?", mal:"ദിവസവും എത്ര മണിക്കൂർ പഠിക്കുന്നു?", type:"number"}
+  ]},
+  { letter:"C", title:"Learning Profile", mal:"പഠന ശൈലി", fields:[
+    {id:"subjectEnjoy", label:"Which subject do you enjoy the most?", mal:"ഏത് വിഷയമാണ് നിങ്ങൾക്ക് ഏറ്റവും ഇഷ്ടം?", type:"text"},
+    {id:"subjectDifficult", label:"Which subject is the most difficult for you?", mal:"ഏത് വിഷയമാണ് നിങ്ങൾക്ക് ഏറ്റവും ബുദ്ധിമുട്ടുള്ളത്?", type:"text"},
+    {id:"examPrep", label:"How do you prepare for exams?", mal:"പരീക്ഷയ്ക്ക് നിങ്ങൾ എങ്ങനെ തയ്യാറെടുക്കുന്നു?", type:"textarea"},
+    {id:"askQuestions", label:"Do you ask questions in class?", mal:"ക്ലാസിൽ സംശയങ്ങൾ ചോദിക്കാറുണ്ടോ?", type:"radio", options:["Yes","No"]},
+    {id:"learnBest", label:"How do you learn best?", mal:"ഏത് രീതിയിലാണ് നിങ്ങൾക്ക് ഏറ്റവും നന്നായി പഠിക്കാൻ കഴിയുന്നത്?", type:"checkbox", options:["Reading","Listening","Videos","Practice","Group Discussion"]}
+  ]},
+  { letter:"D", title:"SWOT Analysis", mal:"SWOT വിശകലനം", fields:[
+    {id:"strengths", label:"Strengths", mal:"ശക്തികൾ", type:"textarea"},
+    {id:"weaknesses", label:"Weaknesses", mal:"പരിമിതികൾ", type:"textarea"},
+    {id:"opportunities", label:"Opportunities", mal:"അവസരങ്ങൾ", type:"textarea"},
+    {id:"threats", label:"Threats", mal:"വെല്ലുവിളികൾ", type:"textarea"}
+  ]},
+  { letter:"E", title:"My Vision Card", mal:"എന്റെ സ്വപ്ന കാർഡ്", fields:[
+    {id:"dreamSchool", label:"My Dream School", mal:"എന്റെ സ്വപ്ന വിദ്യാലയം", type:"text"},
+    {id:"dreamCareer", label:"My Dream Career", mal:"എന്റെ സ്വപ്ന തൊഴിൽ", type:"text"},
+    {id:"dreamHome", label:"My Dream Home", mal:"എന്റെ സ്വപ്ന വീട്", type:"text"},
+    {id:"buyForFamily", label:"One thing I want to buy for my family", mal:"എന്റെ കുടുംബത്തിനായി വാങ്ങാൻ ആഗ്രഹിക്കുന്ന ഒരു കാര്യം", type:"text"},
+    {id:"placeVisit", label:"A place I want to visit", mal:"സന്ദർശിക്കാൻ ആഗ്രഹിക്കുന്ന സ്ഥലം", type:"text"},
+    {id:"personProud", label:"A person I want to make proud", mal:"അഭിമാനിപ്പിക്കാൻ ആഗ്രഹിക്കുന്ന വ്യക്തി", type:"text"},
+    {id:"roleModel", label:"My Role Model", mal:"എന്റെ മാതൃക", type:"text"},
+    {id:"lifeMotto", label:"My Life Motto", mal:"എന്റെ ജീവിത മുദ്രാവാക്യം", type:"text"}
+  ]},
+  { letter:"F", title:"My Future After NMMS", mal:"NMMS-ന് ശേഷം എന്റെ ഭാവി", fields:[
+    {id:"whyJoinNMMS", label:"Why did you join NMMS?", mal:"എന്തുകൊണ്ടാണ് നിങ്ങൾ NMMS-ൽ ചേർന്നത്?", type:"textarea"},
+    {id:"hopeAchieve", label:"What do you hope to achieve through NMMS?", mal:"NMMS വഴി നിങ്ങൾ എന്ത് നേടാൻ ആഗ്രഹിക്കുന്നു?", type:"textarea"},
+    {id:"howChangeLife", label:"How will NMMS change your life?", mal:"NMMS നിങ്ങളുടെ ജീവിതത്തിൽ എന്ത് മാറ്റം കൊണ്ടുവരുമെന്ന് നിങ്ങൾ കരുതുന്നു?", type:"textarea"},
+    {id:"scholarshipUse", label:"If you receive the scholarship, how will you use it?", mal:"സ്കോളർഷിപ്പ് ലഭിച്ചാൽ അത് എങ്ങനെ ഉപയോഗിക്കും?", type:"textarea"},
+    {id:"dreamAfterClass10", label:"What is your dream after Class 10?", mal:"പത്താം ക്ലാസിന് ശേഷം നിങ്ങളുടെ സ്വപ്നം എന്താണ്?", type:"textarea"},
+    {id:"after10years", label:"Where do you see yourself after 10 years?", mal:"10 വർഷത്തിന് ശേഷം നിങ്ങളെ എവിടെയാണ് കാണുന്നത്?", type:"textarea"},
+    {id:"helpFamily", label:"How will you help your family?", mal:"വിജയിച്ചാൽ നിങ്ങളുടെ കുടുംബത്തെ എങ്ങനെ സഹായിക്കും?", type:"textarea"},
+    {id:"helpSociety", label:"How will you help society?", mal:"സമൂഹത്തിന് വേണ്ടി നിങ്ങൾ എന്ത് ചെയ്യാൻ ആഗ്രഹിക്കുന്നു?", type:"textarea"},
+    {id:"personYouWant", label:"What kind of person do you want to become?", mal:"എങ്ങനെയുള്ള ഒരു വ്യക്തിയാകാനാണ് നിങ്ങൾ ആഗ്രഹിക്കുന്നത്?", type:"textarea"},
+    {id:"promiseToday", label:"What promise do you make to yourself today?", mal:"ഇന്ന് നിങ്ങൾ നിങ്ങളോട് ചെയ്യുന്ന വാഗ്ദാനം എന്താണ്?", type:"textarea"}
+  ]},
+  { letter:"G", title:"Knowing You Better", mal:"നിങ്ങളെ കൂടുതൽ അറിയാൻ", fields:[
+    {id:"whatMakesHappy", label:"What makes you happy?", mal:"നിങ്ങളെ സന്തോഷിപ്പിക്കുന്നത് എന്താണ്?", type:"textarea"},
+    {id:"whatMakesSad", label:"What makes you sad?", mal:"നിങ്ങളെ ദുഃഖിപ്പിക്കുന്നത് എന്താണ്?", type:"textarea"},
+    {id:"whenStressed", label:"What do you do when you feel stressed?", mal:"വിഷമം തോന്നുമ്പോൾ നിങ്ങൾ എന്ത് ചെയ്യുന്നു?", type:"textarea"},
+    {id:"shareProblems", label:"Who do you share your problems with?", mal:"പ്രശ്നങ്ങൾ ആരോടാണ് പങ്കുവെക്കുന്നത്?", type:"text"},
+    {id:"biggestFear", label:"What is your biggest fear?", mal:"നിങ്ങളുടെ ഏറ്റവും വലിയ ഭയം എന്താണ്?", type:"textarea"},
+    {id:"wishTeacherKnew", label:"What is one thing you wish your teacher knew about you?", mal:"നിങ്ങളെക്കുറിച്ച് അധ്യാപകർ അറിയണമെന്ന് നിങ്ങൾ ആഗ്രഹിക്കുന്ന ഒരു കാര്യം എന്താണ്?", type:"textarea"}
+  ]}
+];
+
+const ADMIN_PIN = "1234"; // change this in the code if you want a different PIN
+
+function fieldHTML(f){
+  const req = f.required ? "required" : "";
+  let control = "";
+  if(f.type === "textarea"){
+    control = `<textarea id="${f.id}" name="${f.id}" ${req}></textarea>`;
+  } else if(f.type === "radio"){
+    control = `<div class="radio-row">` + f.options.map(o=>
+      `<label><input type="radio" name="${f.id}" value="${o}" ${req}> ${o}</label>`
+    ).join("") + `</div>`;
+  } else if(f.type === "checkbox"){
+    control = `<div class="check-grid">` + f.options.map((o,i)=>
+      `<label><input type="checkbox" name="${f.id}" value="${o}" data-cbgroup="${f.id}"> ${o}</label>`
+    ).join("") + `</div>`;
+  } else if(f.type === "number"){
+    control = `<input type="number" id="${f.id}" name="${f.id}" ${req} min="0">`;
+  } else if(f.type === "date"){
+    control = `<input type="date" id="${f.id}" name="${f.id}" ${req}>`;
+  } else {
+    control = `<input type="text" id="${f.id}" name="${f.id}" ${req}>`;
+  }
+  return `<div class="field">
+    <label for="${f.id}">${f.label}${f.required?' *':''}</label>
+    <span class="mal-label">${f.mal}</span>
+    ${control}
+  </div>`;
+}
+
+function renderForm(){
+  const el = document.getElementById("formView");
+  let html = `
+    <header class="hero">
+      <div class="eyebrow">NMMS Scholarship Program</div>
+      <h1>Student Discovery & Growth Profile
+        <span class="mal">വിദ്യാർത്ഥി പരിചയവും വളർച്ചാ പ്രൊഫൈലും</span>
+      </h1>
+      <p class="tagline">Take your time and answer honestly — there are no right or wrong answers here. / തിടുക്കം കൂടാതെ, സത്യസന്ധമായി ഉത്തരം നൽകുക.</p>
+    </header>
+    <form id="surveyForm">
+  `;
+  SECTIONS.forEach(sec=>{
+    html += `<section class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-letter">${sec.letter}</span>
+        <div class="chapter-titles">
+          <h2>${sec.title}</h2>
+          <span class="mal">${sec.mal}</span>
+        </div>
+      </div>`;
+    sec.fields.forEach(f=> html += fieldHTML(f));
+    html += `</section>`;
+  });
+  html += `
+    <div class="submit-row">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit / സമർപ്പിക്കുക</button>
+      <p class="note">Your answers are saved once you submit. Fields marked * are required.</p>
+    </div>
+    </form>
+  `;
+  el.innerHTML = html;
+
+  document.getElementById("surveyForm").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try{
+      const data = {};
+      SECTIONS.forEach(sec=>{
+        sec.fields.forEach(f=>{
+          if(f.type === "checkbox"){
+            const checked = Array.from(document.querySelectorAll(`input[data-cbgroup="${f.id}"]:checked`)).map(c=>c.value);
+            data[f.id] = checked.join(", ");
+          } else if(f.type === "radio"){
+            const sel = document.querySelector(`input[name="${f.id}"]:checked`);
+            data[f.id] = sel ? sel.value : "";
+          } else {
+            const elm = document.getElementById(f.id);
+            data[f.id] = elm ? elm.value : "";
+          }
+        });
+      });
+      data._submittedAt = new Date().toISOString();
+      const key = "response:" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
+      const result = await window.storage.set(key, JSON.stringify(data), true);
+      if(!result) throw new Error("Storage returned no result");
+      showThankYou();
+    } catch(err){
+      console.error(err);
+      alert("Something went wrong saving your response. Please check your connection and try again.");
+      btn.disabled = false;
+      btn.textContent = "Submit / സമർപ്പിക്കുക";
+    }
+  });
+}
+
+function showThankYou(){
+  const el = document.getElementById("formView");
+  el.innerHTML = `
+    <div class="thankyou">
+      <h2>Thank you! / നന്ദി!</h2>
+      <p>Your Growth Profile has been submitted successfully.<br>നിങ്ങളുടെ പ്രൊഫൈൽ വിജയകരമായി സമർപ്പിച്ചു.</p>
+      <button class="primary-btn" onclick="location.reload()">Fill another response / മറ്റൊരു ഫോം പൂരിപ്പിക്കുക</button>
+    </div>
+  `;
+}
+
+// ---------- Admin ----------
+function renderAdminGate(){
+  const el = document.getElementById("adminView");
+  el.innerHTML = `
+    <div class="admin-gate">
+      <h2 style="font-family:Georgia,serif;color:var(--leaf-deep);margin-top:0;">Teacher Access</h2>
+      <p style="color:var(--ink-soft);font-size:0.9rem;">Enter the PIN to view submitted responses.</p>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="PIN">
+      <div class="err" id="pinErr"></div>
+      <button class="primary-btn" id="pinSubmit">Unlock</button>
+      <div style="margin-top:16px;"><button class="ghost-btn" id="backToFormBtn">← Back to form</button></div>
+    </div>
+  `;
+  document.getElementById("pinSubmit").addEventListener("click", ()=>{
+    const val = document.getElementById("pinInput").value;
+    if(val === ADMIN_PIN){
+      renderAdminDashboard();
+    } else {
+      document.getElementById("pinErr").textContent = "Incorrect PIN. Try again.";
+    }
+  });
+  document.getElementById("backToFormBtn").addEventListener("click", showFormView);
+}
+
+async function renderAdminDashboard(){
+  const el = document.getElementById("adminView");
+  el.innerHTML = `<div class="loading">Loading responses…</div>`;
+  let keys = [];
+  try{
+    const listResult = await window.storage.list("response:", true);
+    keys = (listResult && listResult.keys) ? listResult.keys : [];
+  } catch(err){
+    el.innerHTML = `<div class="loading">Could not load responses. ${err}</div>`;
+    return;
+  }
+
+  const responses = [];
+  for(const k of keys){
+    try{
+      const r = await window.storage.get(k, true);
+      if(r && r.value){
+        responses.push(JSON.parse(r.value));
+      }
+    } catch(err){ /* skip missing */ }
+  }
+  responses.sort((a,b)=> (a._submittedAt||"").localeCompare(b._submittedAt||""));
+
+  const allFields = SECTIONS.flatMap(s=>s.fields);
+  const columns = ["_submittedAt", ...allFields.map(f=>f.id)];
+
+  let tableRows = responses.map(r=>{
+    return "<tr>" + columns.map(c=> `<td>${escapeHtml(r[c]||"")}</td>`).join("") + "</tr>";
+  }).join("");
+
+  let tableHead = "<tr>" + columns.map(c=>{
+    const f = allFields.find(f=>f.id===c);
+    const label = c==="_submittedAt" ? "Submitted At" : (f ? f.label : c);
+    return `<th>${label}</th>`;
+  }).join("") + "</tr>";
+
+  el.innerHTML = `
+    <div class="admin-wrap">
+      <div class="admin-header">
+        <div>
+          <h2 style="font-family:Georgia,serif;color:var(--leaf-deep);margin:0;">Responses</h2>
+          <span class="stat-pill">${responses.length} submitted</span>
+        </div>
+        <div class="btn-row">
+          <button class="secondary-btn" id="refreshBtn">Refresh</button>
+          <button class="primary-btn" id="exportBtn">Export CSV</button>
+          <button class="ghost-btn" id="backToFormBtn2">← Back to form</button>
+        </div>
+      </div>
+      ${responses.length === 0
+        ? `<p style="color:var(--ink-soft);">No responses yet. Once students submit the form, they'll appear here.</p>`
+        : `<div class="table-scroll"><table class="resp-table"><thead>${tableHead}</thead><tbody>${tableRows}</tbody></table></div>`
+      }
+    </div>
+  `;
+  document.getElementById("refreshBtn").addEventListener("click", renderAdminDashboard);
+  document.getElementById("backToFormBtn2").addEventListener("click", showFormView);
+  document.getElementById("exportBtn").addEventListener("click", ()=> exportCSV(responses, columns, allFields));
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function exportCSV(responses, columns, allFields){
+  const header = columns.map(c=>{
+    const f = allFields.find(f=>f.id===c);
+    return c==="_submittedAt" ? "Submitted At" : (f ? f.label : c);
+  });
+  const csvRows = [header.join(",")];
+  responses.forEach(r=>{
+    const row = columns.map(c=>{
+      let v = (r[c]||"").toString().replace(/"/g,'""');
+      return `"${v}"`;
+    });
+    csvRows.push(row.join(","));
+  });
+  const blob = new Blob([csvRows.join("\n")], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "nmms_survey_responses.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function showFormView(){
+  document.getElementById("formView").classList.remove("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+}
+function showAdminView(){
+  document.getElementById("formView").classList.add("hidden");
+  document.getElementById("adminView").classList.remove("hidden");
+  renderAdminGate();
+}
+
+document.getElementById("toAdminBtn").addEventListener("click", showAdminView);
+renderForm();
+</script>
+</body>
+</html>
