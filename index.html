@@ -21,15 +21,14 @@
   body{
     margin:0;
     background: var(--paper);
-    background-image:
-      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
     background-size: 100% 2.1em;
     color: var(--ink);
     font-family: 'Noto Sans Malayalam', 'Segoe UI', system-ui, sans-serif;
     line-height:1.5;
     padding-bottom: 60px;
   }
-  .wrap{max-width: 760px; margin: 0 auto; padding: 0 20px;}
+  .wrap{max-width: 760px; margin: 40px auto; padding: 0 20px;}
   header.hero{
     padding: 48px 0 28px;
     text-align:center;
@@ -59,15 +58,7 @@
     margin-top: 4px;
   }
   .tagline{color: var(--ink-soft); font-size:0.95rem; max-width: 520px; margin: 10px auto 0;}
-  .topbar{
-    display:flex; justify-content:flex-end; gap:10px; max-width:760px; margin: 16px auto 0; padding: 0 20px;
-  }
-  .ghost-btn{
-    background:none; border:1px solid var(--ink-soft); color: var(--ink-soft);
-    padding: 6px 14px; border-radius: 20px; font-size:0.8rem; cursor:pointer;
-  }
-  .ghost-btn:hover{border-color:var(--leaf); color:var(--leaf);}
-
+  
   section.chapter{
     background: var(--card);
     border: 1px solid var(--paper-line);
@@ -123,35 +114,12 @@
     background:var(--card); border-radius:12px; border:1px solid var(--paper-line);
   }
   .thankyou h2{color:var(--leaf-deep); font-family:Georgia,serif;}
-  .thankyou button{margin-top: 18px;}
-
-  .hidden{display:none !important;}
-
-  /* Admin */
-  .admin-gate{max-width:400px; margin: 80px auto; text-align:center; background:var(--card); padding:36px; border-radius:12px; border:1px solid var(--paper-line);}
-  .admin-gate input{margin: 14px 0; text-align:center; letter-spacing:0.3em; font-size:1.2rem;}
-  .err{color:var(--danger); font-size:0.85rem; min-height:1.2em;}
-  .admin-wrap{max-width:1000px; margin:0 auto; padding:24px 20px;}
-  .admin-header{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;}
-  .stat-pill{background:var(--leaf); color:#fff; padding:6px 16px; border-radius:20px; font-size:0.85rem; font-weight:600;}
-  table.resp-table{border-collapse:collapse; width:100%; background:#fff; font-size:0.82rem;}
-  table.resp-table th, table.resp-table td{border:1px solid var(--paper-line); padding:7px 9px; text-align:left; vertical-align:top; max-width:220px;}
-  table.resp-table th{background: var(--paper); position:sticky; top:0;}
-  .table-scroll{overflow:auto; max-height:70vh; border:1px solid var(--paper-line); border-radius:8px;}
-  .btn-row{display:flex; gap:10px; flex-wrap:wrap;}
-  .primary-btn{background:var(--leaf); color:#fff; border:none; padding:9px 18px; border-radius:8px; cursor:pointer; font-weight:600;}
-  .secondary-btn{background:#fff; border:1px solid var(--ink-soft); color:var(--ink-soft); padding:9px 18px; border-radius:8px; cursor:pointer;}
-  .loading{text-align:center; padding:60px; color:var(--ink-soft);}
+  .thankyou button{margin-top: 18px; background:var(--leaf); color:#fff; border:none; padding:9px 18px; border-radius:8px; cursor:pointer; font-weight:600;}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <button class="ghost-btn" id="toAdminBtn">Teacher view / അധ്യാപക കാഴ്ച</button>
-</div>
-
 <div id="formView" class="wrap"></div>
-<div id="adminView" class="wrap hidden"></div>
 
 <script>
 const SECTIONS = [
@@ -219,8 +187,6 @@ const SECTIONS = [
     {id:"wishTeacherKnew", label:"What is one thing you wish your teacher knew about you?", mal:"നിങ്ങളെക്കുറിച്ച് അധ്യാപകർ അറിയണമെന്ന് നിങ്ങൾ ആഗ്രഹിക്കുന്ന ഒരു കാര്യം എന്താണ്?", type:"textarea"}
   ]}
 ];
-
-const ADMIN_PIN = "1234"; // change this in the code if you want a different PIN
 
 function fieldHTML(f){
   const req = f.required ? "required" : "";
@@ -303,10 +269,17 @@ function renderForm(){
           }
         });
       });
-      data._submittedAt = new Date().toISOString();
-      const key = "response:" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
-      const result = await window.storage.set(key, JSON.stringify(data), true);
-      if(!result) throw new Error("Storage returned no result");
+      data._submittedAt = new Date().toLocaleString();
+
+      // IMPORTANT: Paste your Google Apps Script Web App URL below
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdEHie1wN5Xa9SdHFo1H88AjukWGd3bb18bGnrFtXgHWOsa_DHAHZrerhQRM72zmhWxg/exec'; 
+      
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors', // Prevents CORS blocks from Google's redirect structure
+        body: new URLSearchParams(data)
+      });
+      
       showThankYou();
     } catch(err){
       console.error(err);
@@ -323,134 +296,11 @@ function showThankYou(){
     <div class="thankyou">
       <h2>Thank you! / നന്ദി!</h2>
       <p>Your Growth Profile has been submitted successfully.<br>നിങ്ങളുടെ പ്രൊഫൈൽ വിജയകരമായി സമർപ്പിച്ചു.</p>
-      <button class="primary-btn" onclick="location.reload()">Fill another response / മറ്റൊരു ഫോം പൂരിപ്പിക്കുക</button>
+      <button onclick="location.reload()">Fill another response / മറ്റൊരു ഫോം പൂരിപ്പിക്കുക</button>
     </div>
   `;
 }
 
-// ---------- Admin ----------
-function renderAdminGate(){
-  const el = document.getElementById("adminView");
-  el.innerHTML = `
-    <div class="admin-gate">
-      <h2 style="font-family:Georgia,serif;color:var(--leaf-deep);margin-top:0;">Teacher Access</h2>
-      <p style="color:var(--ink-soft);font-size:0.9rem;">Enter the PIN to view submitted responses.</p>
-      <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="PIN">
-      <div class="err" id="pinErr"></div>
-      <button class="primary-btn" id="pinSubmit">Unlock</button>
-      <div style="margin-top:16px;"><button class="ghost-btn" id="backToFormBtn">← Back to form</button></div>
-    </div>
-  `;
-  document.getElementById("pinSubmit").addEventListener("click", ()=>{
-    const val = document.getElementById("pinInput").value;
-    if(val === ADMIN_PIN){
-      renderAdminDashboard();
-    } else {
-      document.getElementById("pinErr").textContent = "Incorrect PIN. Try again.";
-    }
-  });
-  document.getElementById("backToFormBtn").addEventListener("click", showFormView);
-}
-
-async function renderAdminDashboard(){
-  const el = document.getElementById("adminView");
-  el.innerHTML = `<div class="loading">Loading responses…</div>`;
-  let keys = [];
-  try{
-    const listResult = await window.storage.list("response:", true);
-    keys = (listResult && listResult.keys) ? listResult.keys : [];
-  } catch(err){
-    el.innerHTML = `<div class="loading">Could not load responses. ${err}</div>`;
-    return;
-  }
-
-  const responses = [];
-  for(const k of keys){
-    try{
-      const r = await window.storage.get(k, true);
-      if(r && r.value){
-        responses.push(JSON.parse(r.value));
-      }
-    } catch(err){ /* skip missing */ }
-  }
-  responses.sort((a,b)=> (a._submittedAt||"").localeCompare(b._submittedAt||""));
-
-  const allFields = SECTIONS.flatMap(s=>s.fields);
-  const columns = ["_submittedAt", ...allFields.map(f=>f.id)];
-
-  let tableRows = responses.map(r=>{
-    return "<tr>" + columns.map(c=> `<td>${escapeHtml(r[c]||"")}</td>`).join("") + "</tr>";
-  }).join("");
-
-  let tableHead = "<tr>" + columns.map(c=>{
-    const f = allFields.find(f=>f.id===c);
-    const label = c==="_submittedAt" ? "Submitted At" : (f ? f.label : c);
-    return `<th>${label}</th>`;
-  }).join("") + "</tr>";
-
-  el.innerHTML = `
-    <div class="admin-wrap">
-      <div class="admin-header">
-        <div>
-          <h2 style="font-family:Georgia,serif;color:var(--leaf-deep);margin:0;">Responses</h2>
-          <span class="stat-pill">${responses.length} submitted</span>
-        </div>
-        <div class="btn-row">
-          <button class="secondary-btn" id="refreshBtn">Refresh</button>
-          <button class="primary-btn" id="exportBtn">Export CSV</button>
-          <button class="ghost-btn" id="backToFormBtn2">← Back to form</button>
-        </div>
-      </div>
-      ${responses.length === 0
-        ? `<p style="color:var(--ink-soft);">No responses yet. Once students submit the form, they'll appear here.</p>`
-        : `<div class="table-scroll"><table class="resp-table"><thead>${tableHead}</thead><tbody>${tableRows}</tbody></table></div>`
-      }
-    </div>
-  `;
-  document.getElementById("refreshBtn").addEventListener("click", renderAdminDashboard);
-  document.getElementById("backToFormBtn2").addEventListener("click", showFormView);
-  document.getElementById("exportBtn").addEventListener("click", ()=> exportCSV(responses, columns, allFields));
-}
-
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function exportCSV(responses, columns, allFields){
-  const header = columns.map(c=>{
-    const f = allFields.find(f=>f.id===c);
-    return c==="_submittedAt" ? "Submitted At" : (f ? f.label : c);
-  });
-  const csvRows = [header.join(",")];
-  responses.forEach(r=>{
-    const row = columns.map(c=>{
-      let v = (r[c]||"").toString().replace(/"/g,'""');
-      return `"${v}"`;
-    });
-    csvRows.push(row.join(","));
-  });
-  const blob = new Blob([csvRows.join("\n")], {type:"text/csv;charset=utf-8;"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "nmms_survey_responses.csv";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-function showFormView(){
-  document.getElementById("formView").classList.remove("hidden");
-  document.getElementById("adminView").classList.add("hidden");
-}
-function showAdminView(){
-  document.getElementById("formView").classList.add("hidden");
-  document.getElementById("adminView").classList.remove("hidden");
-  renderAdminGate();
-}
-
-document.getElementById("toAdminBtn").addEventListener("click", showAdminView);
 renderForm();
 </script>
 </body>
